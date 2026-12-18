@@ -100,11 +100,14 @@
 
     .profile {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) clamp(10rem, 23vw, 15rem);
+      grid-template-columns: minmax(0, 1fr) clamp(13rem, 23vw, 15rem);
+      grid-template-areas: "intro portrait";
       align-items: center;
       gap: clamp(2rem, 7vw, 5rem);
       padding-block: clamp(3rem, 7vw, 5.25rem);
     }
+
+    .profile-intro { grid-area: intro; }
 
     .profile h1 {
       margin-bottom: .7rem;
@@ -137,31 +140,27 @@
       font-weight: 650;
     }
 
-    .profile-links .email-link {
-      padding: .4rem 1.05rem;
-      border-radius: .35rem;
-      background: var(--accent);
-      color: var(--white);
-      text-decoration: none;
+    .profile-aside {
+      grid-area: portrait;
+      text-align: center;
     }
-
-    .profile-links .email-link:hover { background: #17453b; }
 
     .portrait {
-      padding: .65rem;
-      border: 1px solid var(--line);
-      border-radius: .8rem;
-      background: var(--white);
-    }
-
-    .portrait img {
       display: block;
       width: 100%;
       height: auto;
       aspect-ratio: 1;
-      border-radius: .35rem;
-      background: #ecf1ec;
+      padding: .65rem;
+      border: 1px solid var(--line);
+      border-radius: .8rem;
+      background: var(--white);
       object-fit: cover;
+    }
+
+    .profile-email {
+      margin-top: .6rem;
+      font-size: .875rem;
+      overflow-wrap: anywhere;
     }
 
     .section {
@@ -307,11 +306,24 @@
 
     .timeline-entry p { margin-top: .3rem; }
 
-    .contact-content {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .35rem 1.5rem;
-      overflow-wrap: anywhere;
+    .news-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .news-item {
+      display: grid;
+      grid-template-columns: 9rem minmax(0, 1fr);
+      gap: .35rem 1rem;
+      padding-block: .8rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .news-date {
+      color: var(--accent);
+      font-size: .9rem;
+      font-weight: 650;
     }
 
     .site-footer {
@@ -326,16 +338,18 @@
 
       .profile {
         grid-template-columns: 1fr;
+        grid-template-areas: "portrait" "intro";
         gap: 1.35rem;
       }
 
+      .profile-aside { text-align: left; }
+
       .portrait {
-        grid-row: 1;
         width: min(8rem, 100%);
         padding: .35rem;
       }
 
-      .featured, .research-topics { grid-template-columns: 1fr; }
+      .featured, .research-topics, .news-item { grid-template-columns: 1fr; }
 
       .research-details { margin-top: 0; }
 
@@ -376,14 +390,20 @@
         <a href="#research">Research</a>
         <a href="#publications">Publications</a>
         <a href="#education">Timeline</a>
-        <a href="#contact">Contact</a>
+        <a href="#news">News</a>
       </div>
     </div>
   </nav>
 
   <main class="container" id="top">
     <header class="profile" id="about">
-      <div>
+      <figure class="profile-aside" id="contact">
+        <img class="portrait" src="https://avatars.githubusercontent.com/u/216493597?v=4" alt="Yuchang Huang" width="400" height="400">
+        <figcaption class="profile-email">
+          <a href="mailto:yuchang.huang.yf6@naist.ac.jp">yuchang.huang.yf6@naist.ac.jp</a>
+        </figcaption>
+      </figure>
+      <div class="profile-intro">
         <h1>Yuchang Huang</h1>
         <p class="role">Master’s Student in Information Science and Engineering</p>
         <p class="affiliation">
@@ -396,14 +416,10 @@
           with the broader goal of developing energy-efficient models for neuromorphic and edge devices.
         </p>
         <div class="profile-links">
-          <a class="email-link" href="mailto:yuchang.huang.yf6@naist.ac.jp">Email</a>
           <a href="https://github.com/StubbornDuck">GitHub</a>
           <a href="#publications">Publications</a>
         </div>
       </div>
-      <figure class="portrait">
-        <img src="https://avatars.githubusercontent.com/u/216493597?v=4" alt="Yuchang Huang" width="400" height="400">
-      </figure>
     </header>
 
     <section class="section" id="research" aria-labelledby="research-title">
@@ -477,12 +493,14 @@
       </ol>
     </section>
 
-    <section class="section" id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">Contact</h2>
-      <div class="contact-content">
-        <a href="mailto:yuchang.huang.yf6@naist.ac.jp">yuchang.huang.yf6@naist.ac.jp</a>
-        <a href="https://github.com/StubbornDuck">github.com/StubbornDuck</a>
-      </div>
+    <section class="section" id="news" aria-labelledby="news-title">
+      <h2 id="news-title">Latest News</h2>
+      <ul class="news-list" role="list">
+        <li class="news-item">
+          <span class="news-date">In progress</span>
+          <p>Preparing the <a href="#publications">STGesture manuscript</a>.</p>
+        </li>
+      </ul>
     </section>
   </main>
 
