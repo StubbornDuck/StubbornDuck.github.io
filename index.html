@@ -231,9 +231,8 @@
 
     .publication p { margin-top: .4rem; }
 
-    .publication .status {
+    .status {
       display: inline-block;
-      margin-top: .65rem;
       padding: .15rem .55rem;
       border: 1px solid #c7d8ce;
       border-radius: .3rem;
@@ -241,6 +240,35 @@
       color: var(--accent);
       font-size: .83rem;
       font-weight: 650;
+    }
+
+    .publication .status { margin-top: .65rem; }
+
+    .manuscripts {
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .manuscript-list {
+      display: grid;
+      gap: .55rem;
+      margin: .75rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .manuscript-list li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .35rem .8rem;
+    }
+
+    .manuscript-list .status {
+      border-color: var(--line);
+      background: var(--paper);
+      color: var(--muted);
     }
 
     .timeline {
@@ -459,6 +487,14 @@
         <p><em>2026 IEEE 15th Global Conference on Consumer Electronics (GCCE)</em></p>
         <p class="status">Accepted · Oral presentation</p>
       </article>
+      <section class="manuscripts" id="manuscripts" aria-labelledby="manuscripts-title">
+        <h3 id="manuscripts-title">Under Review &amp; In Preparation</h3>
+        <ul class="manuscript-list" role="list">
+          <li><strong>ICASSP</strong> <span class="status">Under review</span></li>
+          <li><strong>ICML</strong> <span class="status">Draft in progress</span></li>
+          <li><strong>Neurocomputing</strong> <span class="status">Draft in progress</span></li>
+        </ul>
+      </section>
     </section>
 
     <section class="section" id="education" aria-labelledby="timeline-title">
