@@ -179,75 +179,56 @@
       line-height: 1.35;
     }
 
-    .featured, .research-topic {
+    .research-topics {
+      display: grid;
+      gap: .8rem;
+    }
+
+    .research-topic {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: .7rem 2rem;
+      padding: clamp(1.1rem, 4vw, 1.8rem);
       border: 1px solid var(--line);
       border-radius: .75rem;
       background: var(--white);
     }
 
-    .featured {
-      display: grid;
-      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    .research-topic h3 {
+      font: 400 clamp(1.3rem, 2.4vw, 1.65rem)/1.2 var(--serif);
+      letter-spacing: -.02em;
     }
 
-    .featured-copy, .research-topic, .research-details {
-      padding: clamp(1.1rem, 4vw, 1.8rem);
-    }
-
-    .featured h3 {
-      margin-bottom: .6rem;
-      font: 400 clamp(1.8rem, 4vw, 2.5rem)/1.1 var(--serif);
-      letter-spacing: -.03em;
-    }
-
-    .featured-copy p, .research-topic p, .publication p, .timeline p {
+    .research-topic p, .publication p, .timeline p {
       color: var(--muted);
     }
 
-    .featured-copy a {
-      display: inline-block;
-      margin-top: 1rem;
-      font-size: .92rem;
+    .research-keywords {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+      margin: .85rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .research-keywords li {
+      padding: .2rem .6rem;
+      border-radius: .35rem;
+      background: #e9f1ec;
+      color: var(--accent);
+      font-size: .82rem;
       font-weight: 650;
     }
 
-    .research-details {
-      display: grid;
-      align-content: center;
-      margin: .4rem;
-      border-radius: .45rem;
-      background: #e9f1ec;
+    .research-project {
+      margin-top: 1rem;
+      padding-top: .8rem;
+      border-top: 1px solid var(--line);
+      font-size: .9rem;
     }
 
-    .research-details div {
-      display: grid;
-      grid-template-columns: 4.6rem minmax(0, 1fr);
-      align-items: baseline;
-      gap: .5rem;
-      padding-block: .6rem;
-      font-size: .88rem;
-    }
-
-    .research-details div + div { border-top: 1px solid #c7d8ce; }
-
-    .research-details dt {
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .research-details dd { margin: 0; }
-
-    .research-topics {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: .8rem;
-      margin-top: .8rem;
-    }
-
-    .research-topic p {
-      margin-top: .45rem;
-      font-size: .94rem;
-    }
+    .research-project a { font-weight: 650; }
 
     .publication h3 { max-width: 68ch; }
 
@@ -349,9 +330,7 @@
         padding: .35rem;
       }
 
-      .featured, .research-topics, .news-item { grid-template-columns: 1fr; }
-
-      .research-details { margin-top: 0; }
+      .research-topic, .news-item { grid-template-columns: 1fr; }
 
       .timeline-item {
         position: relative;
@@ -424,40 +403,52 @@
 
     <section class="section" id="research" aria-labelledby="research-title">
       <h2 id="research-title">Research</h2>
-      <article class="featured" id="projects">
-        <div class="featured-copy">
-          <h3>STGesture</h3>
-          <p>STGesture uses electrode topology to model sparse muscle signals for efficient gesture recognition.</p>
-          <a href="#publications">Manuscript details <span aria-hidden="true">↓</span></a>
-        </div>
-        <dl class="research-details">
-          <div>
-            <dt>Signal</dt>
-            <dd>Surface electromyography</dd>
-          </div>
-          <div>
-            <dt>Method</dt>
-            <dd>Topology-aware spiking Transformer</dd>
-          </div>
-          <div>
-            <dt>Goal</dt>
-            <dd>Efficient biosignal processing</dd>
-          </div>
-        </dl>
-      </article>
-
       <div class="research-topics">
         <article class="research-topic">
-          <h3>Topology-Aware Spike Encoding</h3>
-          <p>Spike encoding that preserves local electrode relationships and stabilizes neural activity.</p>
+          <h3>Neuromorphic Computing &amp; Spiking Neural Networks</h3>
+          <div>
+            <p>
+              Exploring brain-inspired computing through sparse, event-driven neural architectures,
+              with a focus on Spiking Transformers, spike-based attention, and efficient information routing.
+            </p>
+            <ul class="research-keywords" role="list" aria-label="Keywords">
+              <li>Spiking Neural Networks</li>
+              <li>Spiking Transformers</li>
+              <li>Event-Driven Computing</li>
+            </ul>
+          </div>
         </article>
         <article class="research-topic">
-          <h3>Local–Global Spike Attention</h3>
-          <p>Lightweight local and global spike interactions for reducing the computational cost of attention.</p>
+          <h3>Efficient Large Language Models</h3>
+          <div>
+            <p>
+              Developing efficient inference techniques for large language models through sparse attention,
+              KV cache optimization, and adaptive computation for long-context processing.
+            </p>
+            <ul class="research-keywords" role="list" aria-label="Keywords">
+              <li>Efficient Inference</li>
+              <li>KV Cache Compression</li>
+              <li>Long-Context Modeling</li>
+            </ul>
+          </div>
         </article>
         <article class="research-topic">
-          <h3>Neuromorphic Biosignal Processing</h3>
-          <p>Energy-efficient neural architectures for processing physiological time series on edge devices.</p>
+          <h3>Biosignal Processing &amp; Neural Encoding</h3>
+          <div>
+            <p>
+              Investigating adaptive neural encoding and topology-aware representation learning to transform
+              continuous biosignals into informative spike-based representations for wearable intelligence.
+            </p>
+            <ul class="research-keywords" role="list" aria-label="Keywords">
+              <li>Spike Encoding</li>
+              <li>Biosignal Processing</li>
+              <li>Wearable Intelligence</li>
+            </ul>
+            <p class="research-project" id="projects">
+              <a href="#publications">STGesture</a> uses electrode topology to model sparse muscle signals
+              for efficient gesture recognition.
+            </p>
+          </div>
         </article>
       </div>
     </section>
