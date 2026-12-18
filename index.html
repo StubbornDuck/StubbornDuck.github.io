@@ -2,645 +2,546 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Yuchang Huang is a master's student at NAIST researching neuromorphic computing, efficient large language models, and biosignal processing.">
   <title>Yuchang Huang | Academic Homepage</title>
-
-  <meta
-    name="description"
-    content="Academic homepage of Yuchang Huang, a master's student at Nara Institute of Science and Technology."
-  >
-
   <style>
     :root {
-      --primary: #174a7e;
-      --primary-light: #eaf2f8;
-      --text: #263238;
-      --muted: #64748b;
-      --border: #dfe6ec;
-      --background: #ffffff;
-      --section-background: #f8fafc;
+      color-scheme: light;
+      --paper: #fbfaf7;
+      --ink: #192b2a;
+      --muted: #4d5c59;
+      --accent: #21594d;
+      --line: #d9dfd9;
+      --white: #fff;
+      --serif: Georgia, "Times New Roman", serif;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-padding-top: 6rem; }
 
     body {
       margin: 0;
-      font-family:
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        Roboto,
-        Helvetica,
-        Arial,
-        sans-serif;
-      color: var(--text);
-      background: var(--background);
-      line-height: 1.7;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.65 system-ui, sans-serif;
     }
 
     a {
-      color: var(--primary);
+      color: var(--accent);
+      text-underline-offset: .2em;
+    }
+
+    a:hover { text-decoration-thickness: 2px; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    h1, h2, h3, p, figure { margin: 0; }
+
+    .container {
+      width: min(100% - 3rem, 64rem);
+      margin-inline: auto;
+    }
+
+    .skip-link {
+      position: absolute;
+      z-index: 2;
+      top: .5rem;
+      left: 1rem;
+      padding: .5rem 1rem;
+      transform: translateY(-160%);
+      background: var(--white);
+    }
+
+    .skip-link:focus { transform: none; }
+
+    .site-nav {
+      position: sticky;
+      z-index: 1;
+      top: 0;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner, .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav-inner {
+      justify-content: space-between;
+      gap: .35rem 1.5rem;
+      min-height: 4rem;
+      padding-block: .6rem;
+    }
+
+    .nav-links { gap: .15rem 1.25rem; }
+
+    .site-nav a {
+      padding-block: .3rem;
+      color: var(--ink);
       text-decoration: none;
     }
 
-    a:hover {
-      text-decoration: underline;
-    }
-
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.96);
-      border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(10px);
-    }
-
-    .nav-container {
-      max-width: 1050px;
-      margin: 0 auto;
-      padding: 14px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
+    .site-nav a:hover { text-decoration: underline; }
 
     .nav-name {
-      font-size: 18px;
+      font-family: var(--serif);
+      font-size: 1.2rem;
       font-weight: 700;
-      color: var(--text);
     }
 
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 22px;
-    }
+    .nav-links a { font-size: .9rem; }
 
-    .nav-links a {
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 500;
-    }
-
-    main {
-      max-width: 1050px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    .hero {
-      min-height: 540px;
+    .profile {
       display: grid;
-      grid-template-columns: 220px 1fr;
-      gap: 56px;
+      grid-template-columns: minmax(0, 1fr) clamp(13rem, 23vw, 15rem);
+      grid-template-areas: "intro portrait";
       align-items: center;
-      padding: 70px 0;
+      gap: clamp(2rem, 7vw, 5rem);
+      padding-block: clamp(3rem, 7vw, 5.25rem);
     }
 
-    .profile-photo {
-      width: 210px;
-      height: 210px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 5px solid white;
-      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.18);
-      background: #f1f5f9;
+    .profile-intro { grid-area: intro; }
+
+    .profile h1 {
+      margin-bottom: .7rem;
+      font: 400 clamp(3rem, 6.7vw, 5.5rem)/1.03 var(--serif);
+      letter-spacing: -.05em;
     }
 
-    .hero h1 {
-      margin: 0 0 8px;
-      font-size: 44px;
-      line-height: 1.2;
-      letter-spacing: -0.8px;
+    .role {
+      color: var(--accent);
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      font-weight: 650;
     }
 
-    .hero-subtitle {
-      margin: 0 0 16px;
-      color: var(--primary);
-      font-size: 21px;
-      font-weight: 600;
-    }
-
-    .hero-affiliation {
-      margin: 0 0 22px;
+    .affiliation {
+      margin-top: .3rem;
       color: var(--muted);
-      font-size: 17px;
     }
 
-    .hero-description {
-      max-width: 720px;
-      margin-bottom: 24px;
-      font-size: 17px;
+    .profile-summary {
+      max-width: 56ch;
+      margin-top: 1.1rem;
     }
 
-    .social-links {
+    .profile-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      align-items: center;
+      gap: .6rem 1.25rem;
+      margin-top: 1.35rem;
+      font-weight: 650;
     }
 
-    .button {
-      display: inline-block;
-      padding: 9px 16px;
-      border: 1px solid var(--primary);
-      border-radius: 7px;
-      font-size: 14px;
-      font-weight: 600;
-      transition: 0.2s;
+    .profile-aside {
+      grid-area: portrait;
+      text-align: center;
     }
 
-    .button-primary {
-      color: white;
-      background: var(--primary);
-    }
-
-    .button-secondary {
-      color: var(--primary);
-      background: white;
-    }
-
-    .button:hover {
-      transform: translateY(-1px);
-      text-decoration: none;
-      box-shadow: 0 4px 12px rgba(23, 74, 126, 0.15);
-    }
-
-    section {
-      padding: 60px 0;
-      border-top: 1px solid var(--border);
-    }
-
-    section h2 {
-      margin: 0 0 28px;
-      font-size: 29px;
-      letter-spacing: -0.3px;
-    }
-
-    section h2::after {
+    .portrait {
       display: block;
-      width: 48px;
-      height: 3px;
-      margin-top: 9px;
-      background: var(--primary);
-      content: "";
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+      padding: .65rem;
+      border: 1px solid var(--line);
+      border-radius: .8rem;
+      background: var(--white);
+      object-fit: cover;
     }
 
-    .interest-grid,
-    .project-grid {
+    .profile-email {
+      margin-top: .6rem;
+      font-size: .875rem;
+      overflow-wrap: anywhere;
+    }
+
+    .section {
+      padding-block: clamp(2.5rem, 5vw, 3.75rem);
+      border-top: 1px solid var(--line);
+    }
+
+    h2 {
+      margin-bottom: 1.35rem;
+      font: 400 clamp(2rem, 4.5vw, 2.8rem)/1.15 var(--serif);
+      letter-spacing: -.035em;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      line-height: 1.35;
+    }
+
+    .research-topics {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
+      gap: .8rem;
     }
 
-    .card {
-      padding: 24px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: white;
-      transition: 0.2s;
+    .research-topic {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: .7rem 2rem;
+      padding: clamp(1.1rem, 4vw, 1.8rem);
+      border: 1px solid var(--line);
+      border-radius: .75rem;
+      background: var(--white);
     }
 
-    .card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 7px 22px rgba(15, 23, 42, 0.08);
+    .research-topic h3 {
+      font: 400 clamp(1.3rem, 2.4vw, 1.65rem)/1.2 var(--serif);
+      letter-spacing: -.02em;
     }
 
-    .card h3 {
-      margin: 0 0 8px;
-      font-size: 19px;
-    }
-
-    .card p {
-      margin: 0;
+    .research-topic p, .publication p, .timeline p {
       color: var(--muted);
     }
 
-    .tag {
+    .research-keywords {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+      margin: .85rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .research-keywords li {
+      padding: .2rem .6rem;
+      border-radius: .35rem;
+      background: #e9f1ec;
+      color: var(--accent);
+      font-size: .82rem;
+      font-weight: 650;
+    }
+
+    .publication + .publication {
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .publication h3 { max-width: 68ch; }
+
+    .publication p { margin-top: .4rem; }
+
+    .status {
       display: inline-block;
-      margin: 10px 5px 0 0;
-      padding: 4px 9px;
-      border-radius: 999px;
-      color: var(--primary);
-      background: var(--primary-light);
-      font-size: 12px;
-      font-weight: 600;
+      padding: .15rem .55rem;
+      border: 1px solid #c7d8ce;
+      border-radius: .3rem;
+      background: #e9f1ec;
+      color: var(--accent);
+      font-size: .83rem;
+      font-weight: 650;
     }
 
-    .publication {
-      padding: 22px 0;
-      border-bottom: 1px solid var(--border);
+    .publication .status { margin-top: .65rem; }
+
+    .manuscripts {
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--line);
     }
 
-    .publication:last-child {
-      border-bottom: 0;
+    .manuscript-list {
+      display: grid;
+      gap: .55rem;
+      margin: .75rem 0 0;
+      padding: 0;
+      list-style: none;
     }
 
-    .publication-title {
-      margin: 0 0 5px;
-      font-size: 18px;
-      font-weight: 700;
+    .manuscript-list li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .35rem .8rem;
     }
 
-    .publication-authors,
-    .publication-status {
-      margin: 3px 0;
+    .manuscript-list .status {
+      border-color: var(--line);
+      background: var(--paper);
       color: var(--muted);
+    }
+
+    .timeline {
+      margin: 0;
+      padding: 0;
+      list-style: none;
     }
 
     .timeline-item {
       display: grid;
-      grid-template-columns: 145px 1fr;
-      gap: 20px;
-      margin-bottom: 28px;
+      grid-template-columns: 10rem minmax(0, 1fr);
     }
 
     .timeline-date {
-      color: var(--primary);
+      padding-top: .12rem;
+      color: var(--accent);
+      font-size: .91rem;
       font-weight: 700;
+      font-variant-numeric: tabular-nums;
     }
 
-    .timeline-content h3 {
-      margin: 0 0 4px;
-      font-size: 18px;
+    .timeline-entry {
+      position: relative;
+      padding: 0 0 1.8rem 1.35rem;
+      border-left: 1px solid #b3c5b8;
     }
 
-    .timeline-content p {
-      margin: 3px 0;
+    .timeline-entry::before {
+      position: absolute;
+      top: .36rem;
+      left: -.29rem;
+      width: .5rem;
+      height: .5rem;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 .2rem var(--paper);
+      content: "";
+    }
+
+    .timeline-item:last-child .timeline-entry { padding-bottom: 0; }
+
+    .timeline-entry p { margin-top: .3rem; }
+
+    .news-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .news-item {
+      display: grid;
+      grid-template-columns: 9rem minmax(0, 1fr);
+      gap: .35rem 1rem;
+      padding-block: .8rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .news-date {
+      color: var(--accent);
+      font-size: .9rem;
+      font-weight: 650;
+    }
+
+    .site-footer {
+      padding-block: 1.35rem;
+      border-top: 1px solid var(--line);
       color: var(--muted);
+      font-size: .85rem;
     }
 
-    .contact-box {
-      padding: 30px;
-      border-radius: 12px;
-      background: var(--section-background);
-      border: 1px solid var(--border);
-    }
+    @media (max-width: 680px) {
+      .container { width: calc(100% - 2rem); }
 
-    .contact-box p {
-      margin: 8px 0;
-    }
-
-    footer {
-      margin-top: 40px;
-      padding: 30px 24px;
-      color: var(--muted);
-      text-align: center;
-      border-top: 1px solid var(--border);
-      font-size: 14px;
-    }
-
-    @media (max-width: 760px) {
-      .nav-container {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 10px;
-      }
-
-      .nav-links {
-        gap: 14px;
-      }
-
-      .hero {
+      .profile {
         grid-template-columns: 1fr;
-        gap: 28px;
-        min-height: auto;
-        padding: 55px 0;
-        text-align: center;
+        grid-template-areas: "portrait" "intro";
+        gap: 1.35rem;
       }
 
-      .profile-photo {
-        width: 180px;
-        height: 180px;
-        margin: 0 auto;
+      .profile-aside { text-align: left; }
+
+      .portrait {
+        width: min(8rem, 100%);
+        padding: .35rem;
       }
 
-      .hero h1 {
-        font-size: 36px;
-      }
-
-      .social-links {
-        justify-content: center;
-      }
-
-      .interest-grid,
-      .project-grid {
-        grid-template-columns: 1fr;
-      }
+      .research-topic, .news-item { grid-template-columns: 1fr; }
 
       .timeline-item {
+        position: relative;
         grid-template-columns: 1fr;
-        gap: 4px;
+        padding: 0 0 1.5rem 1rem;
+        border-left: 1px solid #b3c5b8;
       }
+
+      .timeline-date { padding: 0 0 .25rem; }
+
+      .timeline-entry {
+        position: static;
+        padding: 0;
+        border-left: 0;
+      }
+
+      .timeline-item:last-child { padding-bottom: 0; }
+    }
+
+    @media (max-width: 480px) {
+      html { scroll-padding-top: 1rem; }
+
+      .site-nav { position: static; }
+      .nav-inner { display: block; }
+      .nav-name { display: inline-block; }
+      .nav-links { column-gap: .85rem; }
     }
   </style>
 </head>
-
 <body>
-
-  <nav>
-    <div class="nav-container">
+  <a class="skip-link" href="#top">Skip to content</a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="container nav-inner">
       <a class="nav-name" href="#top">Yuchang Huang</a>
-
       <div class="nav-links">
-        <a href="#about">About</a>
         <a href="#research">Research</a>
         <a href="#publications">Publications</a>
-        <a href="#projects">Projects</a>
-        <a href="#education">Education</a>
-        <a href="#contact">Contact</a>
+        <a href="#education">Timeline</a>
+        <a href="#news">News</a>
       </div>
     </div>
   </nav>
 
-  <main id="top">
-
-    <header class="hero">
-
-      <!-- Automatically uses your current GitHub profile picture -->
-      <img
-        class="profile-photo"
-        src="https://github.com/StubbornDuck.png"
-        alt="Profile photo of Yuchang Huang"
-      >
-
-      <div>
+  <main class="container" id="top">
+    <header class="profile" id="about">
+      <figure class="profile-aside" id="contact">
+        <img class="portrait" src="https://avatars.githubusercontent.com/u/216493597?v=4" alt="Yuchang Huang" width="400" height="400">
+        <figcaption class="profile-email">
+          <a href="mailto:yuchang.huang.yf6@naist.ac.jp">yuchang.huang.yf6@naist.ac.jp</a>
+        </figcaption>
+      </figure>
+      <div class="profile-intro">
         <h1>Yuchang Huang</h1>
-
-        <p class="hero-subtitle">
-          Master's Student in Information Science and Engineering
-        </p>
-
-        <p class="hero-affiliation">
+        <p class="role">Master’s Student in Information Science and Engineering</p>
+        <p class="affiliation">
           Computing Architecture Laboratory<br>
-          Nara Institute of Science and Technology, Japan
+          Nara Institute of Science and Technology (NAIST), Japan
         </p>
-
-        <p class="hero-description">
-          My research focuses on spiking neural networks, efficient
-          Transformer architectures, neuromorphic computing, and
-          surface electromyography-based human gesture recognition.
-          I am particularly interested in developing energy-efficient
-          artificial intelligence systems for biosignal understanding.
+        <p class="profile-summary">
+          My research spans neuromorphic computing, efficient large language models, and biosignal processing.
+          I focus on developing neural models with lower computational and memory requirements.
         </p>
-
-        <div class="social-links">
-
-          <a
-            class="button button-primary"
-            href="mailto:yuchang.huang.yf6@naist.ac.jp"
-          >
-            Email
-          </a>
-
-          <a
-            class="button button-secondary"
-            href="https://github.com/StubbornDuck"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub
-          </a>
-
-          <a
-            class="button button-secondary"
-            href="#publications"
-          >
-            Publications
-          </a>
-
+        <div class="profile-links">
+          <a href="https://github.com/StubbornDuck">GitHub</a>
+          <a href="#publications">Publications</a>
         </div>
       </div>
     </header>
 
-    <section id="about">
-      <h2>About Me</h2>
-
-      <p>
-        I am a master's student at the
-        <strong>Nara Institute of Science and Technology (NAIST)</strong>
-        and a member of the
-        <strong>Computing Architecture Laboratory</strong>.
-        My current research investigates efficient deep learning
-        architectures for biosignal processing, with an emphasis on
-        spiking neural networks and sEMG-based gesture recognition.
-      </p>
-
-      <p>
-        Before joining NAIST, I received my bachelor's degree from
-        Yunnan University. My broader research goal is to bridge
-        high-performance representation learning and energy-efficient
-        neuromorphic computation.
-      </p>
-    </section>
-
-    <section id="research">
-      <h2>Research Interests</h2>
-
-      <div class="interest-grid">
-
-        <div class="card">
-          <h3>Spiking Neural Networks</h3>
-          <p>
-            Event-driven neural computation, spike encoding,
-            firing-rate control, and efficient temporal modeling.
-          </p>
-        </div>
-
-        <div class="card">
-          <h3>Efficient Transformers</h3>
-          <p>
-            Lightweight attention mechanisms and efficient
-            architectures for edge and neuromorphic systems.
-          </p>
-        </div>
-
-        <div class="card">
-          <h3>Biosignal Understanding</h3>
-          <p>
-            Surface electromyography, human gesture recognition,
-            and physiological time-series analysis.
-          </p>
-        </div>
-
-        <div class="card">
-          <h3>Neuromorphic Computing</h3>
-          <p>
-            Low-power artificial intelligence and hardware-aware
-            neural network design.
-          </p>
-        </div>
-
+    <section class="section" id="research" aria-labelledby="research-title">
+      <h2 id="research-title">Research</h2>
+      <div class="research-topics">
+        <article class="research-topic">
+          <h3>Neuromorphic Computing &amp; Spiking Neural Networks</h3>
+          <div>
+            <p>
+              Exploring brain-inspired computing through sparse, event-driven neural architectures,
+              with a focus on Spiking Transformers, spike-based attention, and efficient information routing.
+            </p>
+            <ul class="research-keywords" role="list" aria-label="Keywords">
+              <li>Spiking Neural Networks</li>
+              <li>Spiking Transformers</li>
+              <li>Event-Driven Computing</li>
+            </ul>
+          </div>
+        </article>
+        <article class="research-topic">
+          <h3>Efficient Large Language Models</h3>
+          <div>
+            <p>
+              Developing efficient inference techniques for large language models through sparse attention,
+              KV cache optimization, and adaptive computation for long-context processing.
+            </p>
+            <ul class="research-keywords" role="list" aria-label="Keywords">
+              <li>Efficient Inference</li>
+              <li>KV Cache Compression</li>
+              <li>Long-Context Modeling</li>
+            </ul>
+          </div>
+        </article>
+        <article class="research-topic" id="projects">
+          <h3>Biosignal Processing &amp; Neural Encoding</h3>
+          <div>
+            <p>
+              Investigating adaptive neural encoding and topology-aware representation learning to transform
+              continuous biosignals into informative spike-based representations for wearable intelligence.
+            </p>
+            <ul class="research-keywords" role="list" aria-label="Keywords">
+              <li>Spike Encoding</li>
+              <li>Biosignal Processing</li>
+              <li>Wearable Intelligence</li>
+            </ul>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section id="publications">
-      <h2>Publications</h2>
-
-      <div class="publication">
-        <p class="publication-title">
-          STGesture: A Topology-Aware Spiking Transformer for Sparse
-          sEMG-Based Gesture Recognition
-        </p>
-
-        <p class="publication-authors">
-          Yuchang Huang, Yirong Kan, and Yasuhiro Nakashima
-        </p>
-
-        <p class="publication-status">
-          Manuscript in preparation.
-        </p>
-      </div>
-
-      <div class="publication">
-        <p class="publication-title">
-          More publications will be added here.
-        </p>
-
-        <p class="publication-status">
-          This section will be updated as new research results become available.
-        </p>
-      </div>
+    <section class="section" id="publications" aria-labelledby="publications-title">
+      <h2 id="publications-title">Publications</h2>
+      <article class="publication" id="iscas-2027">
+        <h3>Spiking Transformer with Cross-Window Routing Attention for sEMG-Based Gesture Recognition</h3>
+        <p><strong>Yuchang Huang</strong>, Yirong Kan, Renyuan Zhang, Mutsumi Kimura, Yasuhiko Nakashima</p>
+        <p><em>2027 IEEE 60th International Symposium on Circuits and Systems (ISCAS)</em></p>
+        <p class="status">Accepted · Oral presentation</p>
+      </article>
+      <article class="publication" id="gcce-2026">
+        <h3>A Lightweight Hierarchical Spike Attention Mechanism for Surface EMG Gesture Recognition</h3>
+        <p><strong>Yuchang Huang</strong>, Yirong Kan, Renyuan Zhang, Yasuhiko Nakashima</p>
+        <p><em>2026 IEEE 15th Global Conference on Consumer Electronics (GCCE)</em></p>
+        <p class="status">Accepted · Oral presentation</p>
+      </article>
+      <section class="manuscripts" id="manuscripts" aria-labelledby="manuscripts-title">
+        <h3 id="manuscripts-title">Under Review &amp; In Preparation</h3>
+        <ul class="manuscript-list" role="list">
+          <li>
+            <em>2027 IEEE 52nd International Conference on Acoustics, Speech, and Signal Processing (ICASSP)</em>
+            <span class="status">Under review</span>
+          </li>
+          <li>
+            <em>2027 44th International Conference on Machine Learning (ICML)</em>
+            <span class="status">Draft in progress</span>
+          </li>
+          <li><strong>Neurocomputing</strong> <span class="status">Draft in progress</span></li>
+        </ul>
+      </section>
     </section>
 
-    <section id="projects">
-      <h2>Research Projects</h2>
-
-      <div class="project-grid">
-
-        <div class="card">
-          <h3>STGesture</h3>
-
-          <p>
-            A topology-aware Spiking Transformer framework for
-            efficient sparse sEMG gesture recognition.
-          </p>
-
-          <span class="tag">Spiking Transformer</span>
-          <span class="tag">sEMG</span>
-          <span class="tag">Gesture Recognition</span>
-        </div>
-
-        <div class="card">
-          <h3>Topology-Aware Spike Encoding</h3>
-
-          <p>
-            Spike encoding methods designed to preserve local
-            electrode relationships and stabilize neural activity.
-          </p>
-
-          <span class="tag">Spike Encoding</span>
-          <span class="tag">Electrode Topology</span>
-        </div>
-
-        <div class="card">
-          <h3>Local-Global Spike Attention</h3>
-
-          <p>
-            Lightweight local and global spike interaction mechanisms
-            for reducing the computational cost of attention.
-          </p>
-
-          <span class="tag">Attention</span>
-          <span class="tag">Energy Efficiency</span>
-        </div>
-
-        <div class="card">
-          <h3>Neuromorphic Biosignal Processing</h3>
-
-          <p>
-            Energy-efficient neural architectures for processing
-            temporal physiological signals on edge devices.
-          </p>
-
-          <span class="tag">Neuromorphic AI</span>
-          <span class="tag">Edge Computing</span>
-        </div>
-
-      </div>
+    <section class="section" id="education" aria-labelledby="timeline-title">
+      <h2 id="timeline-title">Academic Timeline</h2>
+      <ol class="timeline" role="list">
+        <li class="timeline-item">
+          <p class="timeline-date"><time datetime="2025">2025</time> – Present</p>
+          <div class="timeline-entry">
+            <h3>Nara Institute of Science and Technology</h3>
+            <p>Master’s student in Information Science and Engineering</p>
+            <p>Computing Architecture Laboratory · Nara, Japan</p>
+            <p>Research on spiking neural networks and efficient biosignal processing.</p>
+          </div>
+        </li>
+        <li class="timeline-item">
+          <p class="timeline-date"><time datetime="2021">2021</time> – <time datetime="2025">2025</time></p>
+          <div class="timeline-entry">
+            <h3>Yunnan University</h3>
+            <p>Bachelor’s degree · Kunming, China</p>
+          </div>
+        </li>
+      </ol>
     </section>
 
-    <section id="education">
-      <h2>Education</h2>
-
-      <div class="timeline-item">
-        <div class="timeline-date">2025 – Present</div>
-
-        <div class="timeline-content">
-          <h3>Nara Institute of Science and Technology</h3>
-
-          <p>
-            Master's Student, Information Science and Engineering
-          </p>
-
-          <p>
-            Computing Architecture Laboratory, Nara, Japan
-          </p>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-date">2021 – 2025</div>
-
-        <div class="timeline-content">
-          <h3>Yunnan University</h3>
-
-          <p>Bachelor's Degree</p>
-
-          <p>Kunming, China</p>
-        </div>
-      </div>
+    <section class="section" id="news" aria-labelledby="news-title">
+      <h2 id="news-title">Latest News</h2>
+      <ul class="news-list" role="list">
+        <li class="news-item">
+          <span class="news-date">ISCAS 2027</span>
+          <p><a href="#iscas-2027">Spiking Transformer with Cross-Window Routing Attention</a> was accepted for an oral presentation.</p>
+        </li>
+        <li class="news-item">
+          <span class="news-date">GCCE 2026</span>
+          <p><a href="#gcce-2026">A Lightweight Hierarchical Spike Attention Mechanism</a> was accepted for an oral presentation.</p>
+        </li>
+      </ul>
     </section>
-
-    <section id="contact">
-      <h2>Contact</h2>
-
-      <div class="contact-box">
-
-        <p>
-          <strong>Email:</strong>
-          <a href="mailto:yuchang.huang.yf6@naist.ac.jp">
-            yuchang.huang.yf6@naist.ac.jp
-          </a>
-        </p>
-
-        <p>
-          <strong>GitHub:</strong>
-          <a
-            href="https://github.com/StubbornDuck"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            github.com/StubbornDuck
-          </a>
-        </p>
-
-        <p>
-          <strong>Affiliation:</strong>
-          Computing Architecture Laboratory,
-          Nara Institute of Science and Technology
-        </p>
-
-        <p>
-          <strong>Location:</strong>
-          Nara, Japan
-        </p>
-
-      </div>
-    </section>
-
   </main>
 
-  <footer>
-    © 2026 Yuchang Huang. Hosted on GitHub Pages.
+  <footer class="site-footer">
+    <div class="container">© 2026 Yuchang Huang · Hosted on GitHub Pages</div>
   </footer>
-
 </body>
 </html>
