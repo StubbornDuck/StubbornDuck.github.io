@@ -221,14 +221,11 @@
       font-weight: 650;
     }
 
-    .research-project {
-      margin-top: 1rem;
-      padding-top: .8rem;
+    .publication + .publication {
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
       border-top: 1px solid var(--line);
-      font-size: .9rem;
     }
-
-    .research-project a { font-weight: 650; }
 
     .publication h3 { max-width: 68ch; }
 
@@ -432,7 +429,7 @@
             </ul>
           </div>
         </article>
-        <article class="research-topic">
+        <article class="research-topic" id="projects">
           <h3>Biosignal Processing &amp; Neural Encoding</h3>
           <div>
             <p>
@@ -444,21 +441,24 @@
               <li>Biosignal Processing</li>
               <li>Wearable Intelligence</li>
             </ul>
-            <p class="research-project" id="projects">
-              <a href="#publications">STGesture</a> uses electrode topology to model sparse muscle signals
-              for efficient gesture recognition.
-            </p>
           </div>
         </article>
       </div>
     </section>
 
     <section class="section" id="publications" aria-labelledby="publications-title">
-      <h2 id="publications-title">Publications &amp; Manuscripts</h2>
-      <article class="publication">
-        <h3>STGesture: A Topology-Aware Spiking Transformer for Sparse sEMG-Based Gesture Recognition</h3>
-        <p><strong>Yuchang Huang</strong>, Yirong Kan, and Yasuhiro Nakashima</p>
-        <p class="status">Manuscript in preparation</p>
+      <h2 id="publications-title">Publications</h2>
+      <article class="publication" id="iscas-2027">
+        <h3>Spiking Transformer with Cross-Window Routing Attention for sEMG-Based Gesture Recognition</h3>
+        <p><strong>Yuchang Huang</strong>, Yirong Kan, Renyuan Zhang, Mutsumi Kimura, Yasuhiko Nakashima</p>
+        <p><em>2027 IEEE International Symposium on Circuits and Systems (ISCAS)</em></p>
+        <p class="status">Accepted · Oral presentation</p>
+      </article>
+      <article class="publication" id="gcce-2026">
+        <h3>A Lightweight Hierarchical Spike Attention Mechanism for Surface EMG Gesture Recognition</h3>
+        <p><strong>Yuchang Huang</strong>, Yirong Kan, Renyuan Zhang, Yasuhiko Nakashima</p>
+        <p><em>2026 IEEE 15th Global Conference on Consumer Electronics (GCCE 2026)</em></p>
+        <p class="status">Accepted · Oral presentation</p>
       </article>
     </section>
 
@@ -471,7 +471,7 @@
             <h3>Nara Institute of Science and Technology</h3>
             <p>Master’s student in Information Science and Engineering</p>
             <p>Computing Architecture Laboratory · Nara, Japan</p>
-            <p>Current research includes <a href="#projects">STGesture</a> and efficient biosignal processing.</p>
+            <p>Research on spiking neural networks and efficient biosignal processing.</p>
           </div>
         </li>
         <li class="timeline-item">
@@ -488,8 +488,12 @@
       <h2 id="news-title">Latest News</h2>
       <ul class="news-list" role="list">
         <li class="news-item">
-          <span class="news-date">In progress</span>
-          <p>Preparing the <a href="#publications">STGesture manuscript</a>.</p>
+          <span class="news-date">ISCAS 2027</span>
+          <p><a href="#iscas-2027">Spiking Transformer with Cross-Window Routing Attention</a> was accepted for an oral presentation.</p>
+        </li>
+        <li class="news-item">
+          <span class="news-date">GCCE 2026</span>
+          <p><a href="#gcce-2026">A Lightweight Hierarchical Spike Attention Mechanism</a> was accepted for an oral presentation.</p>
         </li>
       </ul>
     </section>
